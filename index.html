@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOY | سوي — قهوة مختصة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --surface: #fffdf9;
+      --ink: #3b261d;
+      --muted: #6f564a;
+      --accent: #6b3e26;
+      --accent-ink: #fffdf9;
+      --border: #e3d8c8;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-en {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .brand-ar {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button, .btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active, .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      margin-top: 22px;
+      padding: 36px 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0 auto 22px;
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .section-title {
+      margin: 34px 0 14px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .owner-panel {
+      display: none;
+      margin-top: 28px;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .owner-panel.open { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="color"],
+    textarea {
+      font-family: inherit;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    input[type="color"] {
+      padding: 4px;
+      height: 44px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 15, 10, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-en" id="brandEn">SOY</span>
+        <span class="brand-ar" id="brandAr">سوي</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" id="whatsappBtn" target="_blank" rel="noopener">حجز الكورنر</a>
+        <button class="btn btn-outline" id="ownerBtn" type="button">دخول المالك</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">قهوة مختصة تُحضّر بهدوء</h1>
+      <p id="heroSubtitle">تجربة ضيافة وكورنر قهوة بتفاصيل دقيقة تناسب مناسباتكم وجلساتكم.</p>
+      <a class="btn btn-primary" id="heroWhatsappBtn" target="_blank" rel="noopener">احجز عبر الواتساب</a>
+    </section>
+
+    <h2 class="section-title">القائمة</h2>
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <section class="owner-panel" id="ownerPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:1.25rem;">لوحة تحكم المالك</h2>
+        <button class="btn btn-outline" id="logoutBtn" type="button">خروج</button>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          العنوان الرئيسي
+          <input type="text" id="editTitle" />
+        </label>
+        <label>
+          الوصف المختصر
+          <input type="text" id="editSubtitle" />
+        </label>
+        <label>
+          لون الخلفية
+          <input type="color" id="editBg" />
+        </label>
+        <label>
+          اللون الأساسي
+          <input type="color" id="editAccent" />
+        </label>
+        <label>
+          استدارة الحواف (px)
+          <input type="text" id="editRadius" />
+        </label>
+        <label>
+          رقم الواتساب
+          <input type="text" id="editPhone" />
+        </label>
+      </div>
+
+      <div class="actions" style="margin-top:16px;">
+        <button class="btn btn-primary" id="saveBtn" type="button">حفظ التعديلات</button>
+        <button class="btn btn-outline" id="resetBtn" type="button">استعادة الافتراضي</button>
+      </div>
+      <p class="note">
+        ملاحظة: الحفظ هنا يُخزّن في متصفحك الحالي (localStorage). لنشر التعديلات لجميع العملاء بشكل دائم، انسخ القيم وحدثها داخل ملف <code>index.html</code> في المستودع.
+      </p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal">
+      <h3 style="margin:0 0 10px;">دخول المالك</h3>
+      <label>
+        كلمة المرور
+        <input type="text" id="passwordInput" placeholder="أدخل كلمة المرور" autocomplete="off" />
+      </label>
+      <div class="actions" style="margin-top:14px;">
+        <button class="btn btn-primary" id="confirmLoginBtn" type="button">دخول</button>
+        <button class="btn btn-outline" id="cancelLoginBtn" type="button">إلغاء</button>
+      </div>
+      <p class="note" id="loginError" style="color:#9b2c2c;"></p>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "soy_site_config_v1";
+    const OWNER_PASS = "soy2026";
+
+    const DEFAULT_CONFIG = {
+      title: "قهوة مختصة تُحضّر بهدوء",
+      subtitle: "تجربة ضيافة وكورنر قهوة بتفاصيل دقيقة تناسب مناسباتكم وجلساتكم.",
+      bg: "#f6f2eb",
+      accent: "#6b3e26",
+      radius: "18",
+      phone: "0552374246",
+      message: "السلام عليكم ورحمة الله وبركاته، حاب/ـه احجز الكورنر",
+      menu: [
+        { tag: "محصول", name: "بن مختار بعنايه", desc: "تحميص متوازن بإيحاءات دافئة ونظافة في الكوب." },
+        { tag: "بارد ومنعش", name: "كركديه", desc: "منقوع كركديه طبيعي يقدم بارداً بنكهة متوازنة." },
+        { tag: "يومي", name: "قهوة اليوم", desc: "خيار يومي سريع ومناسب لمحبي القهوة المقطرة." },
+        { tag: "تقطير", name: "V60", desc: "تحضير يدوي يبرز وضوح الإيحاءات والعطرية." },
+        { tag: "انتعاش", name: "ليمون ونعناع", desc: "مزيج منعش مثالي للأجواء الدافئة." }
+      ]
+    };
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_CONFIG };
+        return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
+      } catch {
+        return { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function formatWaPhone(phone) {
+      const digits = (phone || "").replace(/\D/g, "");
+      if (digits.startsWith("05") && digits.length === 10) return "966" + digits.slice(1);
+      return digits || "966552374246";
+    }
+
+    function applyConfig(cfg) {
+      document.documentElement.style.setProperty("--bg", cfg.bg);
+      document.documentElement.style.setProperty("--accent", cfg.accent);
+      document.documentElement.style.setProperty("--radius", `${cfg.radius || 18}px`);
+
+      document.getElementById("heroTitle").textContent = cfg.title;
+      document.getElementById("heroSubtitle").textContent = cfg.subtitle;
+
+      const waUrl = `https://wa.me/${formatWaPhone(cfg.phone)}?text=${encodeURIComponent(cfg.message)}`;
+      document.getElementById("whatsappBtn").href = waUrl;
+      document.getElementById("heroWhatsappBtn").href = waUrl;
+
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = cfg.menu.map(item => `
+        <article class="card">
+          <span class="card-tag">${item.tag}</span>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+        </article>
+      `).join("");
+
+      document.getElementById("editTitle").value = cfg.title;
+      document.getElementById("editSubtitle").value = cfg.subtitle;
+      document.getElementById("editBg").value = cfg.bg;
+      document.getElementById("editAccent").value = cfg.accent;
+      document.getElementById("editRadius").value = cfg.radius;
+      document.getElementById("editPhone").value = cfg.phone;
+    }
+
+    let currentConfig = loadConfig();
+    applyConfig(currentConfig);
+
+    const loginModal = document.getElementById("loginModal");
+    const ownerPanel = document.getElementById("ownerPanel");
+    const loginError = document.getElementById("loginError");
+
+    document.getElementById("ownerBtn").addEventListener("click", () => {
+      loginError.textContent = "";
+      document.getElementById("passwordInput").value = "";
+      loginModal.classList.add("open");
+    });
+
+    document.getElementById("cancelLoginBtn").addEventListener("click", () => {
+      loginModal.classList.remove("open");
+    });
+
+    document.getElementById("confirmLoginBtn").addEventListener("click", () => {
+      const val = document.getElementById("passwordInput").value.trim();
+      if (val === OWNER_PASS) {
+        loginModal.classList.remove("open");
+        ownerPanel.classList.add("open");
+      } else {
+        loginError.textContent = "كلمة المرور غير صحيحة.";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      ownerPanel.classList.remove("open");
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      currentConfig = {
+        ...currentConfig,
+        title: document.getElementById("editTitle").value.trim() || DEFAULT_CONFIG.title,
+        subtitle: document.getElementById("editSubtitle").value.trim() || DEFAULT_CONFIG.subtitle,
+        bg: document.getElementById("editBg").value,
+        accent: document.getElementById("editAccent").value,
+        radius: document.getElementById("editRadius").value.replace(/\D/g, "") || "18",
+        phone: document.getElementById("editPhone").value.trim() || DEFAULT_CONFIG.phone
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentConfig));
+      applyConfig(currentConfig);
+      alert("تم حفظ التعديلات محلياً.");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      currentConfig = { ...DEFAULT_CONFIG };
+      applyConfig(currentConfig);
+      alert("تمت استعادة الإعدادات الافتراضية.");
+    });
+  </script>
+</body>
+</html>
